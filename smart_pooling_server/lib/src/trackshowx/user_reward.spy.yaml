@@ -1,0 +1,16 @@
+class: UserReward
+table: user_reward
+fields:
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  badgeKey: String
+  title: String
+  description: String
+  points: int
+  category: String
+  isDemoData: bool, default=false
+  earnedAt: DateTime, default=now
+
+indexes:
+  user_reward_unique_badge_idx:
+    fields: authUserId, badgeKey
+    unique: true

@@ -1,0 +1,32 @@
+class: BackupMatch
+table: backup_match
+fields:
+  originalRideId: int
+  passengerAuthUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  candidateRideId: int?
+  candidateDriverAuthUserId: UuidValue?
+  candidateDriverName: String
+  candidateDriverPhone: String?
+  candidateReliabilityScore: int
+  pickupLocation: String
+  destination: String
+  scheduledAt: DateTime
+  vehicleType: RideVehicleType
+  vehicleDetails: String?
+  availableSeats: int
+  matchScore: int
+  routeMatchScore: int
+  timingMatchScore: int
+  reliabilityWeightScore: int
+  timeDifferenceMinutes: int
+  matchReason: String
+  status: BackupMatchStatus, default=suggested
+  isDemoData: bool, default=false
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+
+indexes:
+  backup_match_passenger_idx:
+    fields: passengerAuthUserId, originalRideId
+  backup_match_status_idx:
+    fields: status

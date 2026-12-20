@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - smart_pooling_client
+  - smart_pooling_server
+  - smart_pooling_flutter
+

@@ -1,0 +1,4 @@
+exception: RideException
+fields:
+  message: String
+  field: String?

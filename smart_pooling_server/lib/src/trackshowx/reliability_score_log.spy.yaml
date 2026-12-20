@@ -1,0 +1,16 @@
+class: ReliabilityScoreLog
+table: reliability_score_log
+fields:
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  rideId: int?
+  eventType: String
+  scoreDelta: int
+  previousScore: int
+  newScore: int
+  reason: String
+  isDemoData: bool, default=false
+  createdAt: DateTime, default=now
+
+indexes:
+  reliability_log_user_created_idx:
+    fields: authUserId, createdAt

@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: smart_pooling
+      POSTGRES_PASSWORD: "Vh7LHm99WjZUv3hJUiX4x4mxqAHu0jRT"
+    volumes:
+      - smart_pooling_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: smart_pooling_test
+      POSTGRES_PASSWORD: "zwBwXgFwKuCtZZAJ7CFBRa78y6G4GxyO"
+    volumes:
+      - smart_pooling_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  smart_pooling_data:
+  smart_pooling_test_data:

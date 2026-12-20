@@ -1,0 +1,6 @@
+enum: RideStatus
+values:
+  - confirmed
+  - pending
+  - cancelled
+  - completed

@@ -1,0 +1,27 @@
+class: AppNotification
+table: app_notification
+fields:
+  ### The [AuthUser] receiving this notification.
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+
+  ### Short notification headline.
+  title: String
+
+  ### Notification message body.
+  body: String
+
+  ### Category tag: ride, safety, reliability, system.
+  category: String
+
+  ### Whether the user has read this notification.
+  isRead: bool, default=false
+
+  ### True when inserted explicitly as sample/demo data.
+  isDemoData: bool, default=false
+
+  ### Creation timestamp (UTC).
+  createdAt: DateTime, default=now
+
+indexes:
+  app_notification_auth_user_created_idx:
+    fields: authUserId, createdAt

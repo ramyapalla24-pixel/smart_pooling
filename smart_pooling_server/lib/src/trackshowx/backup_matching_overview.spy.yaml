@@ -1,0 +1,9 @@
+class: BackupMatchingOverview
+fields:
+  status: BackupMatchStatus
+  originalRideId: int?
+  latestCancellation: RideCancellation?
+  suggestions: List<BackupMatch>
+  groupFallbacks: List<GroupFallbackRide>
+  hasIndividualMatches: bool
+  hasDemoData: bool

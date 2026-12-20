@@ -1,0 +1,8 @@
+class: JuryDemoState
+fields:
+  active: bool
+  stepCompleted: int
+  originalRideId: int?
+  message: String
+  hasIndividualMatches: bool
+  groupFallbackCreated: bool

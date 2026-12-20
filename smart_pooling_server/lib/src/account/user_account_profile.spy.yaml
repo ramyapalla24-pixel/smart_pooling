@@ -1,0 +1,49 @@
+class: UserAccountProfile
+table: user_account_profile
+fields:
+  ### The [AuthUser] this TrackShowX profile belongs to.
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+
+  ### User's full display name.
+  fullName: String
+
+  ### Normalized (lowercased) unique email address.
+  email: String
+
+  ### User's phone number.
+  phone: String
+
+  ### Primary TrackShowX role (driver or passenger).
+  role: UserRole, default=passenger
+
+  ### Optional profile photo URL.
+  photoUrl: String?
+
+  ### Persisted reliability score (0–100).
+  reliabilityScore: int, default=100
+
+  ### Total completed rides.
+  completedRidesCount: int, default=0
+
+  ### Total cancelled rides.
+  cancelledRidesCount: int, default=0
+
+  ### Total no-show incidents.
+  noShowCount: int, default=0
+
+  ### Accumulated TrackShowX reward points.
+  rewardPoints: int, default=0
+
+  ### Timestamp when the profile was created.
+  createdAt: DateTime, default=now
+
+  ### Timestamp when the profile was last updated.
+  updatedAt: DateTime, default=now
+
+indexes:
+  user_account_profile_auth_user_id_idx:
+    fields: authUserId
+    unique: true
+  user_account_profile_email_idx:
+    fields: email
+    unique: true

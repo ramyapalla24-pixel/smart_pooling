@@ -1,0 +1,22 @@
+class: RideCancellation
+table: ride_cancellation
+fields:
+  rideId: int
+  bookingId: int?
+  cancelledByAuthUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  cancelledByRole: UserRole
+  cancellationType: CancellationType
+  pickupLocation: String
+  destination: String
+  reason: String
+  hoursBeforeRide: double
+  scoreDelta: int
+  backupTriggered: bool, default=false
+  isDemoData: bool, default=false
+  createdAt: DateTime, default=now
+
+indexes:
+  ride_cancellation_user_created_idx:
+    fields: cancelledByAuthUserId, createdAt
+  ride_cancellation_ride_idx:
+    fields: rideId

@@ -1,0 +1,24 @@
+class: GroupFallbackRide
+table: group_fallback_ride
+fields:
+  originalRideId: int
+  ownerAuthUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  pickupCorridor: String
+  destinationCorridor: String
+  scheduledAt: DateTime
+  suggestedDriverName: String
+  suggestedDriverPhone: String?
+  suggestedDriverReliabilityScore: int
+  vehicleType: RideVehicleType
+  vehicleDetails: String?
+  vehicleCapacity: int
+  memberCount: int
+  memberNamesCsv: String
+  status: BackupMatchStatus, default=groupFallback
+  isDemoData: bool, default=false
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+
+indexes:
+  group_fallback_owner_idx:
+    fields: ownerAuthUserId, originalRideId

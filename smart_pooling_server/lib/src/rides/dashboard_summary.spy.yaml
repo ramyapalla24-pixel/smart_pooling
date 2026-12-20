@@ -1,0 +1,21 @@
+class: DashboardSummary
+fields:
+  fullName: String
+  email: String
+  phone: String
+  role: UserRole, default=passenger
+  reliabilityScore: int
+  reliabilityStatus: ReliabilityStatus
+  rewardPoints: int, default=0
+  completedRides: int
+  upcomingRidesCount: int
+  cancelledRides: int
+  noShowCount: int, default=0
+  totalHistoryRides: int
+  unreadNotifications: int
+  pendingJoinRequestsCount: int, default=0
+  activeBackupMatchesCount: int, default=0
+  hasDemoData: bool
+  upcomingRides: List<Ride>
+  recentRides: List<Ride>
+  scoreHistory: List<ReliabilityScoreLog>

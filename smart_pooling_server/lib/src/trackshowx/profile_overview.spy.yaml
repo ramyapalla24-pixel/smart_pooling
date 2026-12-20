@@ -1,0 +1,10 @@
+class: ProfileOverview
+fields:
+  profile: UserAccountProfile
+  reliabilityStatus: ReliabilityStatus
+  completedRides: int
+  upcomingRides: int
+  cancelledRides: int
+  noShowCount: int
+  rewardPoints: int
+  scoreHistory: List<ReliabilityScoreLog>

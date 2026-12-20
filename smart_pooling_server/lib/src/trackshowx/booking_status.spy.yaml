@@ -1,0 +1,7 @@
+enum: BookingStatus
+values:
+  - confirmed
+  - cancelled
+  - completed
+  - noShow
+  - replaced

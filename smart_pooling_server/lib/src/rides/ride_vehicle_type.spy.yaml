@@ -1,0 +1,4 @@
+enum: RideVehicleType
+values:
+  - car
+  - bike

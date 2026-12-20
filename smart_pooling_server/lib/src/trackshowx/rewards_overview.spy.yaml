@@ -1,0 +1,11 @@
+class: RewardsOverview
+fields:
+  reliabilityScore: int
+  reliabilityStatus: ReliabilityStatus
+  rewardPoints: int
+  completedRides: int
+  onTimeCount: int
+  earlyCancelCount: int
+  earnedBadges: List<UserReward>
+  milestones: List<RewardMilestone>
+  hasDemoData: bool

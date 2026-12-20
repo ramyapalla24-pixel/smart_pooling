@@ -1,0 +1,58 @@
+account:
+  - register:
+  - loginWithPassword:
+profile:
+  - me:
+  - updateProfile:
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+greeting:
+  - hello:
+dashboard:
+  - getSummary:
+  - getNotifications:
+  - markNotificationRead:
+  - markAllNotificationsRead:
+  - triggerEmergencyAlert:
+  - loadDemoData:
+  - clearDemoData:
+ride:
+  - listMyRides:
+  - findRides:
+  - offerRide:
+  - requestRide:
+  - joinRide:
+  - updateRideStatus:
+  - deleteRide:
+trackshowx:
+  - sendJoinRequest:
+  - listIncomingRequests:
+  - listMyJoinRequests:
+  - respondToJoinRequest:
+  - listMyBookings:
+  - cancelRideWithBackup:
+  - completeRideWithAttendance:
+  - recordNoShow:
+  - getBackupMatchingOverview:
+  - triggerBackupMatching:
+  - acceptBackupMatch:
+  - rejectBackupMatch:
+  - acceptGroupFallback:
+  - rejectGroupFallback:
+  - getRewardsOverview:
+  - getProfileOverview:
+  - loadJuryDemoScenario:
+  - clearJuryDemo:

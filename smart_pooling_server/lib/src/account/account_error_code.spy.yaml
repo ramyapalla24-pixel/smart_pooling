@@ -1,0 +1,8 @@
+enum: AccountErrorCode
+values:
+  - validationError
+  - emailAlreadyExists
+  - invalidCredentials
+  - notFound
+  - tooManyAttempts
+  - serverError

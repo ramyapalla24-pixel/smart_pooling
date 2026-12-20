@@ -1,0 +1,30 @@
+class: RideBooking
+table: ride_booking
+fields:
+  ride: Ride?, relation(onDelete=Cascade)
+  passengerAuthUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  driverAuthUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  passengerName: String
+  driverName: String
+  driverPhone: String?
+  pickupLocation: String
+  destination: String
+  scheduledAt: DateTime
+  vehicleType: RideVehicleType
+  vehicleDetails: String?
+  seatsBooked: int, default=1
+  status: BookingStatus, default=confirmed
+  driverReliabilityScore: int, default=100
+  passengerReliabilityScore: int, default=100
+  isDemoData: bool, default=false
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+
+indexes:
+  ride_booking_unique_idx:
+    fields: rideId, passengerAuthUserId
+    unique: true
+  ride_booking_passenger_status_idx:
+    fields: passengerAuthUserId, status
+  ride_booking_driver_status_idx:
+    fields: driverAuthUserId, status

@@ -1,0 +1,4 @@
+enum: RideRole
+values:
+  - rider
+  - driver

@@ -1,0 +1,6 @@
+enum: ReliabilityStatus
+values:
+  - excellent
+  - good
+  - average
+  - needsImprovement

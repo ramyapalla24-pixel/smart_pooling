@@ -1,0 +1,22 @@
+class: RideJoinRequest
+table: ride_join_request
+fields:
+  ride: Ride?, relation(onDelete=Cascade)
+  passengerAuthUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  driverAuthUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+  passengerName: String
+  passengerPhone: String?
+  passengerReliabilityScore: int, default=100
+  seatsRequested: int, default=1
+  message: String?
+  status: JoinRequestStatus, default=pending
+  isDemoData: bool, default=false
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+
+indexes:
+  ride_join_req_unique_idx:
+    fields: rideId, passengerAuthUserId
+    unique: true
+  ride_join_req_driver_status_idx:
+    fields: driverAuthUserId, status

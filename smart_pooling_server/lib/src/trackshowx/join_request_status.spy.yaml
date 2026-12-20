@@ -1,0 +1,6 @@
+enum: JoinRequestStatus
+values:
+  - pending
+  - accepted
+  - rejected
+  - cancelled

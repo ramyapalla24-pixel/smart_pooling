@@ -1,0 +1,6 @@
+enum: CancellationType
+values:
+  - early
+  - late
+  - driverCancelled
+  - noShow

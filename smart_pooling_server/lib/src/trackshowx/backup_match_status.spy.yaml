@@ -1,0 +1,9 @@
+enum: BackupMatchStatus
+values:
+  - searching
+  - suggested
+  - accepted
+  - rejected
+  - groupFallback
+  - resolved
+  - noMatch

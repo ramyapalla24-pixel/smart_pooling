@@ -1,0 +1,65 @@
+class: Ride
+table: ride
+fields:
+  ### The [AuthUser] who owns this ride record.
+  authUser: module:serverpod_auth_core:AuthUser?, relation(onDelete=Cascade)
+
+  ### Car or bike pooling.
+  vehicleType: RideVehicleType
+
+  ### Whether the user is riding or offering (driving).
+  role: RideRole
+
+  ### Current lifecycle status of the ride.
+  status: RideStatus
+
+  ### Pickup location name or address.
+  pickupLocation: String
+
+  ### Destination name or address.
+  destination: String
+
+  ### Scheduled date and time (UTC).
+  scheduledAt: DateTime
+
+  ### Ride partner's display name.
+  partnerName: String
+
+  ### Optional contact phone number for the partner.
+  partnerPhone: String?
+
+  ### Available seats (for offered rides) or seats reserved.
+  seatsAvailable: int, default=1
+
+  ### Original total seats configured when creating the ride.
+  totalSeats: int, default=1
+
+  ### Vehicle make, model, color, or registration plate.
+  vehicleDetails: String?
+
+  ### Driver's reliability score snapshot (0–100).
+  driverReliabilityScore: int, default=100
+
+  ### Optional link to the driver's offered ride ID (for passenger copies).
+  sourceRideId: int?
+
+  ### Optional estimated cost per seat.
+  estimatedFare: double?
+
+  ### Optional trip notes or meeting instructions.
+  notes: String?
+
+  ### True when inserted explicitly as sample/demo data.
+  isDemoData: bool, default=false
+
+  ### Creation timestamp (UTC).
+  createdAt: DateTime, default=now
+
+  ### Last update timestamp (UTC).
+  updatedAt: DateTime, default=now
+
+indexes:
+  ride_auth_user_scheduled_idx:
+    fields: authUserId, scheduledAt
+  ride_auth_user_status_idx:
+    fields: authUserId, status

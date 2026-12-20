@@ -1,0 +1,5 @@
+exception: AccountException
+fields:
+  code: AccountErrorCode
+  message: String
+  field: String?
